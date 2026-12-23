@@ -1,433 +1,197 @@
 
-import React, { useState } from "react";
-import {
-  ArrowUpRight,
-  ArrowRight,
-  Menu,
-  X,
-  Code2,
-  Globe2,
-  Cpu,
-  Layers3,
-  ShieldCheck,
-  Smartphone,
-  Sparkles,
-  MoveUpRight,
-  CheckCircle2,
-} from "lucide-react";
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-const services = [
-  {
-    icon: Code2,
-    no: "01",
-    title: "Custom Software Development",
-    desc: "Powerful, scalable software solutions engineered around your business needs.",
-  },
-  {
-    icon: Globe2,
-    no: "02",
-    title: "Web Development",
-    desc: "Modern, responsive and high-performance websites that create impact.",
-  },
-  {
-    icon: Smartphone,
-    no: "03",
-    title: "App Development",
-    desc: "Intuitive mobile applications designed for exceptional user experiences.",
-  },
-  {
-    icon: Cpu,
-    no: "04",
-    title: "AI & Automation",
-    desc: "Intelligent automation and AI-powered solutions for smarter operations.",
-  },
-  {
-    icon: Layers3,
-    no: "05",
-    title: "UI/UX Design",
-    desc: "Beautiful digital interfaces that combine aesthetics with usability.",
-  },
-  {
-    icon: ShieldCheck,
-    no: "06",
-    title: "Technology Consulting",
-    desc: "Strategic technology guidance to help your business grow with confidence.",
-  },
-];
+  <title>Reankovia Solution | IT & Software Development</title>
 
-const technologies = [
-  "React", "Next.js", "Node.js", "Python",
-  "JavaScript", "TypeScript", "MongoDB",
-  "PostgreSQL", "AWS", "Tailwind CSS"
-];
+  <meta name="description" content="Reankovia Solution builds innovative software, modern websites and intelligent digital solutions for businesses.">
 
-export default function App() {
-  const [menuOpen, setMenuOpen] = useState(false);
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
 
-  const links = [
-    ["Home", "#home"],
-    ["About", "#about"],
-    ["Services", "#services"],
-    ["Technology", "#technology"],
-    ["Contact", "#contact"],
-  ];
+  <link rel="stylesheet" href="style.css">
+</head>
 
-  return (
-    <main className="bg-[#F7F5F0] text-[#25251F] min-h-screen overflow-hidden">
+<body>
 
-      {/* NAVBAR */}
-      <header className="sticky top-0 z-50 bg-[#F7F5F0]/90 backdrop-blur-xl border-b border-[#E9E2D7]">
-        <nav className="max-w-7xl mx-auto px-6 lg:px-12 h-24 flex items-center justify-between">
+  <header class="navbar">
+    <a href="#" class="logo">
+      REANKOVIA<span>.</span>
+      <small>SOLUTION</small>
+    </a>
 
-          <a href="#home" className="leading-none">
-            <span className="text-2xl font-bold tracking-tight">
-              REANKOVIA<span className="text-[#AE8E60]">.</span>
-            </span>
-            <span className="block text-[9px] tracking-[4px] text-gray-500 mt-2">
-              SOLUTION
-            </span>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">
+      ☰
+    </button>
+
+    <nav id="navMenu">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#technology">Technology</a>
+      <a href="#contact" class="nav-btn">Let's Talk ↗</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <p class="eyebrow">✦ TECHNOLOGY THAT INSPIRES</p>
+
+        <h1>
+          We Build
+          <span>Digital</span>
+          Solutions That Matter.
+        </h1>
+
+        <p class="hero-description">
+          Transforming ambitious ideas into powerful digital
+          experiences through innovative software, intelligent
+          technology and thoughtful design.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#services" class="primary-btn">
+            Explore Solutions ↗
           </a>
-
-          <div className="hidden lg:flex items-center gap-9">
-            {links.map(([name, href]) => (
-              <a
-                key={name}
-                href={href}
-                className="text-sm text-[#69665F] hover:text-[#AE8E60] transition"
-              >
-                {name}
-              </a>
-            ))}
-          </div>
-
-          <a
-            href="#contact"
-            className="hidden lg:flex bg-[#25251F] text-white px-6 py-3.5 rounded-full text-sm items-center gap-3 hover:bg-[#AE8E60] transition"
-          >
-            Let's Talk <ArrowUpRight size={16} />
-          </a>
-
-          <button
-            onClick={() => setMenuOpen(!menuOpen)}
-            className="lg:hidden p-2"
-            aria-label="Toggle menu"
-          >
-            {menuOpen ? <X /> : <Menu />}
-          </button>
-        </nav>
-
-        {menuOpen && (
-          <div className="lg:hidden px-6 pb-6 flex flex-col gap-5 bg-[#F7F5F0]">
-            {links.map(([name, href]) => (
-              <a
-                key={name}
-                href={href}
-                onClick={() => setMenuOpen(false)}
-                className="text-sm border-b border-[#E9E2D7] pb-3"
-              >
-                {name}
-              </a>
-            ))}
-          </div>
-        )}
-      </header>
-
-      {/* HERO */}
-      <section id="home" className="max-w-7xl mx-auto px-6 lg:px-12 pt-24 pb-28">
-        <div className="grid lg:grid-cols-[1.05fr_0.95fr] gap-14 items-center">
-
-          <div>
-            <div className="flex items-center gap-3 mb-9">
-              <span className="w-8 h-px bg-[#AE8E60]" />
-              <p className="text-xs tracking-[3px] text-[#AE8E60]">
-                TECHNOLOGY THAT INSPIRES
-              </p>
-            </div>
-
-            <h1 className="text-5xl sm:text-6xl lg:text-[76px] leading-[1.08] font-medium tracking-tight">
-              We Build
-              <span className="block font-serif italic text-[#AE8E60]">
-                Digital
-              </span>
-              Solutions That
-              <span className="block">Matter.</span>
-            </h1>
-
-            <p className="mt-8 text-[#77736B] max-w-lg leading-8">
-              Reankovia Solution transforms ambitious ideas into
-              powerful digital experiences through innovative
-              software, intelligent technology and thoughtful design.
-            </p>
-
-            <div className="mt-10 flex flex-wrap items-center gap-5">
-              <a
-                href="#services"
-                className="bg-[#25251F] text-white px-8 py-4 rounded-full flex items-center gap-4 hover:bg-[#AE8E60] transition"
-              >
-                Explore Solutions <ArrowUpRight size={18} />
-              </a>
-
-              <a href="#about" className="text-sm font-medium flex items-center gap-2">
-                Who We Are <ArrowRight size={16} />
-              </a>
-            </div>
-
-            <div className="mt-16 grid grid-cols-3 gap-5 border-t border-[#E5DED2] pt-7">
-              <div>
-                <p className="text-sm font-semibold">Innovation</p>
-                <p className="text-xs text-gray-500 mt-2">Think Forward</p>
-              </div>
-              <div>
-                <p className="text-sm font-semibold">Technology</p>
-                <p className="text-xs text-gray-500 mt-2">Build Better</p>
-              </div>
-              <div>
-                <p className="text-sm font-semibold">Excellence</p>
-                <p className="text-xs text-gray-500 mt-2">Deliver Value</p>
-              </div>
-            </div>
-          </div>
-
-          {/* VISUAL */}
-          <div className="relative">
-            <div className="relative min-h-[480px] rounded-[35px] bg-[#EAE3D7] overflow-hidden flex items-center justify-center">
-              <div className="absolute w-80 h-80 bg-[#C8B18D] rounded-full blur-[90px] opacity-40" />
-
-              <div className="relative w-64 h-64 rounded-[40%] bg-gradient-to-br from-[#E1D1B5] via-[#B49B76] to-[#806C4F] shadow-2xl rotate-12 flex items-center justify-center">
-                <div className="absolute inset-5 border border-white/50 rounded-[40%]" />
-                <div className="w-36 h-36 rounded-full border border-white/60 flex items-center justify-center">
-                  <Sparkles size={58} color="#FFF9ED" strokeWidth={1} />
-                </div>
-              </div>
-
-              <div className="absolute top-8 left-8 text-xs tracking-[3px] text-[#71624C]">
-                DIGITAL INNOVATION
-              </div>
-
-              <div className="absolute bottom-8 left-8 right-8 flex justify-between items-end">
-                <div>
-                  <p className="text-xs text-[#71624C]">OUR APPROACH</p>
-                  <p className="text-lg font-medium mt-1">Designed to Evolve.</p>
-                </div>
-                <ArrowUpRight size={25} />
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ABOUT */}
-      <section id="about" className="bg-[#EFEBE3] py-28">
-        <div className="max-w-7xl mx-auto px-6 lg:px-12 grid lg:grid-cols-2 gap-16">
-
-          <div>
-            <p className="text-xs tracking-[3px] text-[#AE8E60] mb-6">
-              ABOUT REANKOVIA
-            </p>
-            <h2 className="text-4xl md:text-6xl leading-tight">
-              Technology With
-              <span className="block italic font-serif text-[#AE8E60]">
-                A Purpose.
-              </span>
-            </h2>
-          </div>
-
-          <div className="flex flex-col justify-center">
-            <p className="text-[#77736B] leading-8">
-              We are an IT and software development company focused
-              on building meaningful digital solutions. From custom
-              software to modern web experiences, we bring together
-              technology, creativity and strategic thinking.
-            </p>
-
-            <p className="text-[#77736B] leading-8 mt-5">
-              Our goal is simple: help businesses embrace technology,
-              solve complex challenges and create opportunities for
-              sustainable growth.
-            </p>
-
-            <a href="#contact" className="mt-8 font-medium flex items-center gap-3">
-              Let's Build Together <ArrowUpRight size={18} />
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* SERVICES */}
-      <section id="services" className="max-w-7xl mx-auto px-6 lg:px-12 py-28">
-
-        <div className="mb-16 flex flex-col md:flex-row md:justify-between md:items-end gap-6">
-          <div>
-            <p className="text-xs tracking-[3px] text-[#AE8E60] mb-5">
-              WHAT WE OFFER
-            </p>
-            <h2 className="text-4xl md:text-6xl">
-              Our Expertise<span className="text-[#AE8E60]">.</span>
-            </h2>
-          </div>
-          <p className="text-sm text-gray-500 max-w-sm leading-7">
-            Comprehensive technology services designed to
-            empower businesses and accelerate digital transformation.
-          </p>
-        </div>
-
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {services.map((service) => {
-            const Icon = service.icon;
-
-            return (
-              <div
-                key={service.no}
-                className="group border border-[#E5DED2] rounded-[25px] p-8 hover:bg-[#EFEBE3] hover:-translate-y-1 transition duration-300"
-              >
-                <div className="flex justify-between items-center mb-14">
-                  <Icon size={29} strokeWidth={1.3} className="text-[#AE8E60]" />
-                  <span className="text-xs text-gray-400">
-                    {service.no}
-                  </span>
-                </div>
-
-                <h3 className="text-xl font-medium mb-4">
-                  {service.title}
-                </h3>
-
-                <p className="text-sm text-gray-500 leading-7">
-                  {service.desc}
-                </p>
-
-                <div className="mt-8 flex justify-end">
-                  <ArrowUpRight
-                    size={21}
-                    className="group-hover:translate-x-1 group-hover:-translate-y-1 transition"
-                  />
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* TECHNOLOGY */}
-      <section id="technology" className="bg-[#25251F] text-[#F7F5F0] py-24">
-        <div className="max-w-7xl mx-auto px-6 lg:px-12">
-
-          <div className="grid lg:grid-cols-2 gap-14 items-center">
-            <div>
-              <p className="text-xs tracking-[3px] text-[#C5AA7C] mb-6">
-                OUR TECHNOLOGY
-              </p>
-
-              <h2 className="text-4xl md:text-6xl leading-tight">
-                Powered By
-                <span className="block italic font-serif text-[#C5AA7C]">
-                  Possibilities.
-                </span>
-              </h2>
-
-              <p className="text-gray-400 mt-7 leading-8 max-w-lg">
-                We work with modern technologies and development
-                tools to build reliable, scalable and future-ready
-                digital products.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-              {technologies.map((tech) => (
-                <div
-                  key={tech}
-                  className="border border-white/10 rounded-xl p-5 text-center text-sm text-gray-300 hover:border-[#C5AA7C] hover:text-[#C5AA7C] transition"
-                >
-                  {tech}
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* WHY US */}
-      <section className="max-w-7xl mx-auto px-6 lg:px-12 py-28">
-        <div className="text-center max-w-2xl mx-auto mb-16">
-          <p className="text-xs tracking-[3px] text-[#AE8E60] mb-5">
-            THE REANKOVIA DIFFERENCE
-          </p>
-          <h2 className="text-4xl md:text-6xl">
-            Built Around Your Vision.
-          </h2>
-        </div>
-
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
-          {[
-            "Client-focused approach",
-            "Modern technology",
-            "Scalable solutions",
-            "Quality-driven execution",
-          ].map((item) => (
-            <div key={item} className="flex gap-4 items-start">
-              <CheckCircle2 className="text-[#AE8E60] shrink-0" />
-              <p className="font-medium">{item}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* CONTACT CTA */}
-      <section id="contact" className="px-6 lg:px-12 pb-20">
-        <div className="max-w-7xl mx-auto bg-[#EAE3D7] rounded-[35px] px-8 md:px-16 py-20 text-center">
-
-          <p className="text-xs tracking-[4px] text-[#AE8E60] mb-7">
-            HAVE AN IDEA? LET'S DISCUSS.
-          </p>
-
-          <h2 className="text-4xl md:text-7xl leading-tight">
-            Let's Create
-            <span className="block italic font-serif text-[#AE8E60]">
-              Something Extraordinary.
-            </span>
-          </h2>
-
-          <p className="max-w-xl mx-auto text-gray-500 leading-7 mt-7">
-            Have a project in mind? Let's turn your vision
-            into a powerful digital reality.
-          </p>
-
-          <a
-            href="mailto:hello@yourdomain.com"
-            className="inline-flex items-center gap-4 bg-[#25251F] text-white rounded-full px-9 py-5 mt-10 hover:bg-[#AE8E60] transition"
-          >
-            Start a Project <ArrowUpRight size={18} />
+          <a href="#about" class="secondary-btn">
+            Discover More →
           </a>
         </div>
-      </section>
+      </div>
 
-      {/* FOOTER */}
-      <footer className="border-t border-[#E5DED2]">
-        <div className="max-w-7xl mx-auto px-6 lg:px-12 py-10 flex flex-col md:flex-row justify-between gap-8">
-
-          <div>
-            <p className="text-2xl font-bold">
-              REANKOVIA<span className="text-[#AE8E60]">.</span>
-            </p>
-            <p className="text-xs tracking-[3px] text-gray-500 mt-2">
-              SOLUTION
-            </p>
-            <p className="text-sm text-gray-500 mt-5">
-              Engineering ideas into digital reality.
-            </p>
-          </div>
-
-          <div className="flex flex-wrap gap-6 text-sm text-gray-500">
-            <a href="#home">Home</a>
-            <a href="#about">About</a>
-            <a href="#services">Services</a>
-            <a href="#contact">Contact</a>
-          </div>
+      <div class="hero-art">
+        <div class="art-circle">
+          <div class="inner-circle">✦</div>
         </div>
+        <p>INNOVATION · ENGINEERING · EXCELLENCE</p>
+      </div>
+    </section>
 
-        <div className="max-w-7xl mx-auto px-6 lg:px-12 pb-8 text-xs text-gray-400">
-          © {new Date().getFullYear()} Reankovia Solution. All rights reserved.
-        </div>
-      </footer>
-    </main>
-  );
-}
+    <section class="about section" id="about">
+      <div>
+        <p class="eyebrow">ABOUT REANKOVIA</p>
+        <h2>Technology With <em>A Purpose.</em></h2>
+      </div>
+
+      <div>
+        <p>
+          Reankovia Solution is an IT and software development
+          company focused on creating meaningful digital solutions.
+          We combine modern technology, creativity and strategic
+          thinking to help businesses grow.
+        </p>
+        <a href="#contact" class="text-link">Let's Build Together ↗</a>
+      </div>
+    </section>
+
+    <section class="services section" id="services">
+      <div class="section-heading">
+        <p class="eyebrow">WHAT WE OFFER</p>
+        <h2>Our Expertise<span>.</span></h2>
+        <p>Modern technology solutions for a digital-first world.</p>
+      </div>
+
+      <div class="service-grid">
+
+        <article class="service-card">
+          <span>01</span>
+          <div class="service-icon">⌘</div>
+          <h3>Custom Software</h3>
+          <p>Powerful and scalable software tailored to your business needs.</p>
+          <a href="#contact">Explore ↗</a>
+        </article>
+
+        <article class="service-card">
+          <span>02</span>
+          <div class="service-icon">◎</div>
+          <h3>Web Development</h3>
+          <p>Modern, responsive and high-performance websites.</p>
+          <a href="#contact">Explore ↗</a>
+        </article>
+
+        <article class="service-card">
+          <span>03</span>
+          <div class="service-icon">▣</div>
+          <h3>App Development</h3>
+          <p>Intuitive mobile applications with exceptional experiences.</p>
+          <a href="#contact">Explore ↗</a>
+        </article>
+
+        <article class="service-card">
+          <span>04</span>
+          <div class="service-icon">✧</div>
+          <h3>AI & Automation</h3>
+          <p>Intelligent digital workflows and automation solutions.</p>
+          <a href="#contact">Explore ↗</a>
+        </article>
+
+        <article class="service-card">
+          <span>05</span>
+          <div class="service-icon">◇</div>
+          <h3>UI/UX Design</h3>
+          <p>Beautiful interfaces designed around user experience.</p>
+          <a href="#contact">Explore ↗</a>
+        </article>
+
+        <article class="service-card">
+          <span>06</span>
+          <div class="service-icon">⌬</div>
+          <h3>IT Consulting</h3>
+          <p>Strategic technology guidance for growing businesses.</p>
+          <a href="#contact">Explore ↗</a>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="technology section" id="technology">
+      <div>
+        <p class="eyebrow">OUR TECHNOLOGY</p>
+        <h2>Powered By <em>Possibilities.</em></h2>
+        <p>
+          We embrace modern technologies to create reliable,
+          scalable and future-ready digital products.
+        </p>
+      </div>
+
+      <div class="tech-list">
+        <span>HTML5</span>
+        <span>CSS3</span>
+        <span>JavaScript</span>
+        <span>React</span>
+        <span>Node.js</span>
+        <span>Python</span>
+        <span>MongoDB</span>
+        <span>Next.js</span>
+      </div>
+    </section>
+
+    <section class="contact section" id="contact">
+      <p class="eyebrow">LET'S CREATE SOMETHING GREAT</p>
+      <h2>Your Vision.<br><em>Our Innovation.</em></h2>
+      <p>Have an idea or project in mind? Let's make it happen.</p>
+      <a href="mailto:hello@yourdomain.com" class="primary-btn">
+        Start a Conversation ↗
+      </a>
+    </section>
+
+  </main>
+
+  <footer>
+    <a href="#home" class="logo">
+      REANKOVIA<span>.</span>
+      <small>SOLUTION</small>
+    </a>
+    <p>© 2026 Reankovia Solution. All rights reserved.</p>
+    <a href="#home">Back to top ↑</a>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
